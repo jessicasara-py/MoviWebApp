@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Favorite Movies</title>
+</head>
+<body>
+    <h1>My Favorite Movies</h1>
+
+    <ul>
+        {% for movie in movies %}
+            <li>{{ movie.name }} ({{ movie.year }})</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</body>
+</html>

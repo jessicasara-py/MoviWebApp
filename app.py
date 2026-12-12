@@ -39,6 +39,12 @@ def add_user():
     return redirect(url_for('home'))
 
 
+@app.route('/users/<int:user_id>/movies')
+def user_movies(user_id):
+    movies = data_manager.get_movies(user_id)
+    return render_template('movies.html', movies=movies, user_id=user_id)
+
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
