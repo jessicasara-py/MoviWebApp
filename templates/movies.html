@@ -22,6 +22,13 @@
                             alt="Poster of {{ movie.name }}"
                             width="150">
 
+                    <form action="{{ url_for('update_movie', user_id=user_id, movie_id=movie.id) }}"
+                        method="POST">
+                        <input type="text" name="title"
+                               value="{{ movie.name }}" required>
+                        <button type="submit">Update Movie</button>
+                    </form>
+
                     <form action="{{ url_for('delete_movie', user_id=user_id, movie_id=movie.id) }}"
                         method="POST">
                             <button type="submit">Remove from Favorites</button>
