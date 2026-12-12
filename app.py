@@ -28,6 +28,13 @@ def home():
     return "Welcome to MoviWeb App!"
 
 
+# Users route
+@app.route('/users')
+def list_users():
+    users = data_manager.get_users()
+    return str(users)
+
+
 # Run application
 if __name__ == '__main__':
     with app.app_context():
