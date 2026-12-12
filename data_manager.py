@@ -46,10 +46,11 @@ class DataManager:
         return new_movie
 
     # Update Movie
-    def update_movie(self, movie_id, new_title):
+    def update_movie(self, user_id, movie_id, new_title):
+        user = User.query.get(user_id)
         movie = Movie.query.get(movie_id)
 
-        if movie:
+        if user and movie and movie in user.favorite_movies:
             movie.name = new_title
             db.session.commit()
 

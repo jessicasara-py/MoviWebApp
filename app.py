@@ -89,7 +89,7 @@ def update_movie(user_id, movie_id):
     new_title = request.form.get('title')
 
     if new_title:
-        data_manager.update_movie(movie_id, new_title)
+        data_manager.update_movie(user_id, movie_id, new_title)
 
     return redirect(url_for('user_movies', user_id=user_id))
 
