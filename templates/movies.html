@@ -1,42 +1,40 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Favorite Movies</title>
-</head>
-<body>
-    <h1>My Favorite Movies</h1>
+{% extends "base.html" %}
 
-    <h2>Add a Movie</h2>
+{% block content %}
 
-        <form action="{{ url_for('add_movie', user_id=user_id) }}" method="POST">
-            <input type="text" name="title" placeholder="Enter movie title" required>
-            <button type="submit">Add Movie</button>
-        </form>
+<h2>My Favorite Movies</h2>
 
-        <ul>
-            {% for movie in movies %}
-                <li>
-                    <h3>{{ movie.name }} ({{ movie.year }})</h3>
+<h3>Add a Movie</h3>
 
-                    <img src="{{ movie.poster_url }}"
-                            alt="Poster of {{ movie.name }}"
-                            width="150">
+<form action="{{ url_for('add_movie', user_id=user_id) }}" method="POST">
+    <input type="text" name="title" placeholder="Enter movie title" required>
+    <button type="submit">Add Movie</button>
+</form>
 
-                    <form action="{{ url_for('update_movie', user_id=user_id, movie_id=movie.id) }}"
-                        method="POST">
-                        <input type="text" name="title"
-                               value="{{ movie.name }}" required>
-                        <button type="submit">Update Movie</button>
-                    </form>
+<ul>
+    {% for movie in movies %}
+        <li>
+            <h3>{{ movie.name }} ({{ movie.year }})</h3>
 
-                    <form action="{{ url_for('delete_movie', user_id=user_id, movie_id=movie.id) }}"
-                        method="POST">
-                            <button type="submit">Remove from Favorites</button>
-                    </form>
-                </li>
-            {% endfor %}
-        </ul>
+            <img src="{{ movie.poster_url }}"
+                 alt="Poster of {{ movie.name }}"
+                 width="150">
 
-    <a href="{{ url_for('home') }}">Back to Home</a>
-</body>
-</html>
+            <form action="{{ url_for('update_movie', user_id=user_id, movie_id=movie.id) }}"
+                  method="POST">
+                <input type="text" name="title"
+                       value="{{ movie.name }}" required>
+                <button type="submit">Update Movie</button>
+            </form>
+
+            <form action="{{ url_for('delete_movie', user_id=user_id, movie_id=movie.id) }}"
+                  method="POST">
+                <button type="submit">Remove from Favorites</button>
+            </form>
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('home') }}">Back to Home</a>
+
+{% endblock %}
