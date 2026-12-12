@@ -2,6 +2,14 @@
 
 {% block content %}
 
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
 <h2>My Favorite Movies</h2>
 
 <h3>Add a Movie</h3>

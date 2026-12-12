@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
 from data_manager import DataManager
 from models import db, Movie
 from dotenv import load_dotenv
@@ -18,12 +18,24 @@ def search_movie(title):
         "t": title
     }
 
-    response = requests.get(url, params=params)
-    return response.json()
+    try:
+        response = requests.get(url, params=params, timeout=10)
+        response.raise_for_status()
+        return response.json()
+
+    except requests.exceptions.RequestException as e:
+        print("Error connecting to OMDb API:", e)
+        return None
+
+    except ValueError as e:
+        print("Error processing OMDb response:", e)
+        return None
 
 
 # Flask application
 app = Flask(__name__)
+
+app.secret_key = os.getenv('SECRET_KEY')
 
 # Database configuration
 basedir = os.path.abspath(os.path.dirname(__file__))
@@ -71,8 +83,15 @@ def add_movie(user_id):
     if title:
         movie_data = search_movie(title)
 
-        if movie_data.get('Response') == 'True':
+        if movie_data and movie_data.get('Response') == 'True':
             data_manager.add_movie(user_id, movie_data)
+            flash('Movie successfully added!')
+        elif movie_data:
+            flash('Movie not found. Please try another title.')
+        else:
+            flash('Could not connect to the movie database. Please try again later.')
+    else:
+        flash('Please enter a movie title.')
 
     return redirect(url_for('user_movies', user_id=user_id))
 
@@ -92,6 +111,11 @@ def update_movie(user_id, movie_id):
         data_manager.update_movie(user_id, movie_id, new_title)
 
     return redirect(url_for('user_movies', user_id=user_id))
+
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
 
 
 if __name__ == '__main__':
