@@ -19,9 +19,9 @@
     <button type="submit">Add Movie</button>
 </form>
 
-<ul>
+<div class="movie-grid">
     {% for movie in movies %}
-        <li>
+        <div class="movie-card">
             <h3>{{ movie.name }} ({{ movie.year }})</h3>
 
             <img src="{{ movie.poster_url }}"
@@ -39,10 +39,12 @@
                   method="POST">
                 <button type="submit">Remove from Favorites</button>
             </form>
-        </li>
+        </div>
     {% endfor %}
-</ul>
+</div>
 
-<a href="{{ url_for('home') }}">Back to Home</a>
+<a class="back-home-button" href="{{ url_for('home') }}">
+    ← Back to Home
+</a>
 
 {% endblock %}
