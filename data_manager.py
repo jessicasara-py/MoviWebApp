@@ -26,12 +26,24 @@ class DataManager:
         return []
 
     # Add Movie to User Favorites
-    def add_movie(self, user_id, movie):
+    def add_movie(self, user_id, movie_data):
         user = User.query.get(user_id)
 
-        if user and movie not in user.favorite_movies:
-            user.favorite_movies.append(movie)
-            db.session.commit()
+        if not user:
+            return None
+
+        new_movie = Movie(
+            name=movie_data['Title'],
+            director=movie_data['Director'],
+            year=int(movie_data['Year'][:4]),
+            poster_url=movie_data['Poster']
+        )
+
+        db.session.add(new_movie)
+        user.favorite_movies.append(new_movie)
+        db.session.commit()
+
+        return new_movie
 
     # Update Movie
     def update_movie(self, movie_id, new_title):

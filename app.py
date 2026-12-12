@@ -2,6 +2,25 @@ import os
 from flask import Flask, render_template, request, redirect, url_for
 from data_manager import DataManager
 from models import db, Movie
+from dotenv import load_dotenv
+import requests
+
+
+load_dotenv()
+OMDB_API_KEY = os.getenv('OMDB_API_KEY')
+
+
+def search_movie(title):
+    url = "https://www.omdbapi.com/"
+
+    params = {
+        "apikey": OMDB_API_KEY,
+        "t": title
+    }
+
+    response = requests.get(url, params=params)
+    return response.json()
+
 
 # Flask application
 app = Flask(__name__)
@@ -43,6 +62,19 @@ def add_user():
 def user_movies(user_id):
     movies = data_manager.get_movies(user_id)
     return render_template('movies.html', movies=movies, user_id=user_id)
+
+
+@app.route('/users/<int:user_id>/movies', methods=['POST'])
+def add_movie(user_id):
+    title = request.form.get('title')
+
+    if title:
+        movie_data = search_movie(title)
+
+        if movie_data.get('Response') == 'True':
+            data_manager.add_movie(user_id, movie_data)
+
+    return redirect(url_for('user_movies', user_id=user_id))
 
 
 if __name__ == '__main__':
